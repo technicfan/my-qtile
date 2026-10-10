@@ -40,7 +40,9 @@ from modules.functions import (
 from modules.groups import groups  # noqa: F401
 from modules.keybindings import keys, mouse  # noqa: F401
 from modules.layouts import floating_layout, layouts  # noqa: F401
-from modules.widgets import screens, widget_defaults  # noqa: F401
+from modules.widgets import generate_screens  # noqa: F401
+
+# from qtile_extras.layout import decorations
 
 if not "ipc_server" in globals():
     ipc_server = ipc.Server(os.path.expanduser("~/.config/qtile/waybar/socket"))
@@ -107,40 +109,22 @@ def client_managed(client: Window):
     if qtile.core.name == "wayland" and isinstance(client, Window):
         if qtile.current_window is not None and client.group != qtile.current_group:
             qtile.current_window.focus(cursor_warp)
-        if client.is_transient_for() is not None:
-            client.center()
-            client.bring_to_front()
-        elif client.group is not None and client.group.name == "6":
+        if client.group is not None and client.group.name == "6":
             client.float_x = 0
             client.float_y = 0
             client.enable_fullscreen()
         elif client.name == "gsimplecal":
-            client.set_position_floating(1726, 25)
+            client.set_position_floating(1712, 26)
         elif client.name == "VLC media player":
             if client.group is not None:
                 for window in client.group.windows:
                     if window.name == "FreetuxTV":
                         client.set_size_floating(1594, 908)
-                        client.set_position_floating(322, 58)
+                        client.set_position_floating(322, 59)
                         break
-
-
-# @hook.subscribe.float_change
-# def float_change():
-#     if qtile.core.name == "wayland":
-#         gaming_group: _Group = qtile.groups_map["6"]
-#         gaming_group.unminimize_all()
-# if qtile.current_group.name != "6":
-#     for window in gaming_group.windows:
-#         if (
-#             window.float_x == 0
-#             and window.float_y == 0
-#             and not window.fullscreen
-#         ):
-#             window.enable_fullscreen()
-#         if window.float_x is None and window.float_y is None:
-#             window.float_x = 0
-#             window.float_y = 0
+        elif client.is_transient_for() is not None:
+            client.center()
+            client.bring_to_front()
 
 
 @hook.subscribe.client_name_updated

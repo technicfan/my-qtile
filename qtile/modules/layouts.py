@@ -41,13 +41,15 @@ from .colors import colors
 #             idx = order.index(self.main_pane)
 #             self.splits = order[idx: idx + 4]
 
+focus = colors[4]
+normal = colors[10]
 
 layout_defaults = {
     "border_width": 1,
     "single_border_width": 0,
     "margin": 0,
-    "border_focus": colors[1],
-    "border_normal": colors[3],
+    "border_focus": focus,
+    "border_normal": normal,
 }
 
 ### LAYOUTS ###
@@ -64,8 +66,8 @@ layouts = [
 ]
 
 floating_layout = layout.Floating(
-    border_focus=colors[1],
-    border_normal=colors[3],
+    border_focus=focus,
+    border_normal=normal,
     border_width=1,
     float_rules=[
         *layout.Floating.default_float_rules,

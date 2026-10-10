@@ -11,6 +11,7 @@ from .functions import get_distro
 class Server:
     def __init__(self, path: str):
         self.path = path
+        self.window_fallback = get_distro("Linux") + " - Qtile"
         if os.path.exists(self.path):
             os.unlink(self.path)
         self.qtile = qtile
@@ -143,7 +144,7 @@ class Server:
                 self.qtile.get_screens()[self._get_screen(port)]["group"]
             ].info()["focus"]
             if name is not None:
-                return name.lower()
+                return name
             raise KeyError
         except IndexError, KeyError:
-            return get_distro("Linux") + " - Qtile".lower()
+            return self.window_fallback

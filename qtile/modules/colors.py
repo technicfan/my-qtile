@@ -38,6 +38,7 @@ gruvboxmaterial = [
     "#e78a4e",  # yellow
     "#7daea3",  # blue
     "#89b482",  # cyan
+    "#000000",  # black
 ]
 
 colors = gruvboxmaterial
