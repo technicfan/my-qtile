@@ -375,6 +375,12 @@ mouse = [
         [mod], "Button3", lazy.window.set_size_floating(), start=lazy.window.get_size()
     ),
     Drag(
+        [mod, "control"],
+        "Button1",
+        lazy.window.set_size_floating(),
+        start=lazy.window.get_size(),
+    ),
+    Drag(
         [mod, "shift"],
         "Button1",
         lazy.window.set_position(),
