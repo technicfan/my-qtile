@@ -137,18 +137,23 @@ keys = [
         lazy.spawn(".config/qtile/scripts/dmenu.sh icon-color"),
         desc="Change folder colors of gruvbox icon theme",
     ),
-    # clipcat
-    Key([mod], "c", lazy.spawn("clipcat-menu"), desc="dmenu clipboard manager"),
+    # cliphist
+    Key(
+        [mod],
+        "c",
+        lazy.spawn(".config/qtile/scripts/dmenu.sh clipboard"),
+        desc="dmenu clipboard manager",
+    ),
     Key(
         [mod],
         "numbersign",
-        lazy.spawn("clipcat-menu --config .config/clipcat/clipcat-menu-rm.toml remove"),
+        lazy.spawn(".config/qtile/scripts/dmenu.sh clipboard-delete"),
         desc="remove items from clipboard history",
     ),
     Key(
         [mod],
         "adiaeresis",
-        lazy.spawn(".config/qtile/scripts/dmenu.sh clear-clipcat"),
+        lazy.spawn(".config/qtile/scripts/dmenu.sh clipboard-clear"),
         desc="remove all items from clipboard history",
     ),
     # stolen from Luke Smith

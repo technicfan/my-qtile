@@ -51,11 +51,19 @@ main()
         load
         ./dmenu-${1}.sh
         ;;
-    "clear-clipcat")
+    "clipboard")
+        load_noi
+        cliphist list | $DMENU "Clipboard:" -display-columns 2 | cliphist decode | wl-copy
+        ;;
+    "clipboard-delete")
+        load_noi
+        cliphist list | $DMENU "Remove from Clipboard History:" -display-columns 2 | cliphist delete
+        ;;
+    "clipboard-clear")
         load_noi
         if [[ "$(echo -e "No\nYes" | $DMENU "Clear Clipboard History?")" == "Yes" ]]
         then
-            clipcatctl clear
+            cliphist wipe
         fi
         ;;
     "dmenu")

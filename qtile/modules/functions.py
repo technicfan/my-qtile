@@ -39,27 +39,41 @@ class MusicPlayer:
         kill_command: str,
         wm_class: str,
         kill_window: bool,
+        has_window: bool,
     ):
         self.mpris_name = mpris_name
         self.kill_command = kill_command
         self.command = command
         self.wm_class = wm_class
         self.kill_window = kill_window
+        self.has_window = has_window
 
 
 # myMusicPlayer = MusicPlayer(
-#     "com.blitzfc.qbz", "com.blitzfc.qbz", "kill qbz", "qbz", True
+#     "com.blitzfc.qbz", "com.blitzfc.qbz", "kill qbz", "qbz", True, True
 # )
 
-# myMusicPlayer = MusicPlayer("com.blitzfc.qbz", "qbzd run", "kill qbzd", "", False)
+# myMusicPlayer = MusicPlayer(
+#     "com.blitzfc.qbz", "qbzd run", "kill qbzd", "", False, False
+# )
 
 myMusicPlayer = MusicPlayer(
-    "qobine",
-    "foot -a io.github.sofusa.qobine -T qobine qobine-tui --connect",
-    "kill qobine-tui",
-    "io.github.sofusa.qobine",
-    False,
+    "spotify",
+    "spotify-launcher",
+    "killall spotify",
+    "spotify",
+    True,
+    True,
 )
+
+# myMusicPlayer = MusicPlayer(
+#     "qobine",
+#     "foot -a io.github.sofusa.qobine -T qobine qobine-tui --connect",
+#     "kill qobine-tui",
+#     "io.github.sofusa.qobine",
+#     False,
+#     True
+# )
 
 
 # get distro
@@ -67,7 +81,7 @@ def get_distro(default: str):
     try:
         import distro
 
-        return distro.name().lower()
+        return distro.name()
     except ImportError:
         try:
             return subprocess.getoutput(
@@ -75,7 +89,7 @@ def get_distro(default: str):
                     <<< \"$((distro || cat /etc/os-release | sed 's/\"//g') 2>/dev/null)\""
             ).lower()
         except Exception:
-            return default.lower()
+            return default
 
 
 def get_battery():
@@ -193,12 +207,15 @@ def toggle_tray(qtile):
 
 @lazy.function
 def toggle_music(qtile):
-    if myMusicPlayer.kill_window and qtile.current_window is not None:
-        classes = qtile.current_window.get_wm_class()
-        if classes is not None and classes[0] == myMusicPlayer.wm_class:
-            qtile.current_window.kill()
-            return
-    qtile.groups_map["scratchpad"].dropdown_toggle("music")
+    if myMusicPlayer.has_window:
+        if myMusicPlayer.kill_window and qtile.current_window is not None:
+            classes = qtile.current_window.get_wm_class()
+            if classes is not None and classes[0] == myMusicPlayer.wm_class:
+                qtile.current_window.kill()
+                return
+        qtile.groups_map["scratchpad"].dropdown_toggle("music")
+    else:
+        subprocess.Popen(myMusicPlayer.command.split(" "))
 
 
 # volume function

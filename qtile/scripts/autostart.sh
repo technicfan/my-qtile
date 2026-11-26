@@ -25,22 +25,25 @@ waybar &
 #starting utility applications at boot time
 nm-applet &
 xfce4-power-manager &
-blueman-applet &
 # picom -b --config .config/qtile/picom/picom.conf &
 # xcompmgr -n &
-bitwarden-desktop &
+# bitwarden-desktop &
 # goldwarden daemonize &
 /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &
 dunst &
-/usr/lib/kdeconnectd &
+# /usr/lib/kdeconnectd &
 awatcher --no-tray &
 # ( sleep 4 && aw-sync --sync-dir "$HOME/Nextcloud/technicfan/Nextcloud/Linux/activitywatch" ) &
 # nextcloud &
 # tutanota-desktop -a &
 caffeine &
 caffeine-indicator &
-clipcatd -r &
+# clipboard
+wl-clip-persist --clipboard regular --reconnect-tries 0 &
+wl-paste --type text --watch cliphist store &
 flameshot &
 
 #change your keyboard if you need it
 setxkbmap -layout de nodeadkeys &
+
+blueman-applet &

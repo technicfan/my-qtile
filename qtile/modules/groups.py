@@ -67,7 +67,7 @@ group_matches = [
     [
         Match(
             wm_class=re.compile(
-                r"^(bedrockOnLinux|noriskclient-launcher-v3|no-risk-client|PrismLauncher|org.prismlauncher.PrismLauncher|modrinth-app(-wrapped)?|lunarclient|minecraft-launcher|mcpelauncher-ui-qt|io.mrarm.mcpelauncher-ui-qt|steam)$"
+                r"^(bedrockOnLinux|noriskclient-launcher-v3|no-risk-client|PrismLauncher|org.prismlauncher.PrismLauncher|modrinth-app(-wrapped)?|com.modrinth.ModrinthApp|lunarclient|minecraft-launcher|mcpelauncher-ui-qt|io.mrarm.mcpelauncher-ui-qt|steam)$"
             )
         )
     ],

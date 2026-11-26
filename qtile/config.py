@@ -114,13 +114,13 @@ def client_managed(client: Window):
             client.float_y = 0
             client.enable_fullscreen()
         elif client.name == "gsimplecal":
-            client.set_position_floating(1712, 26)
+            client.set_position_floating(1706, 30)
         elif client.name == "VLC media player":
             if client.group is not None:
                 for window in client.group.windows:
                     if window.name == "FreetuxTV":
-                        client.set_size_floating(1594, 908)
-                        client.set_position_floating(322, 59)
+                        client.set_size_floating(1628, 913)
+                        client.set_position_floating(285, 62)
                         break
         elif client.is_transient_for() is not None:
             client.center()
